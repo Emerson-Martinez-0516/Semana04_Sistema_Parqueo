@@ -126,7 +126,25 @@ public class Semana04_Control_Parqueo {
         return respuesta.equals("S");
     }
 
+    public static double tarifaVehiculo(int tipoVehiculo){
+        double tarifa;
 
+        switch(tipoVehiculo){
+            case 1:
+                tarifa = 5.00;
+                break;
+            case 2:
+                tarifa = 8.00;
+                break;
+            case 3:
+                tarifa = 12.00;
+                break;
+            default:
+                tarifa = 0.00;
+                break;
+        }
+        return tarifa;
+    }
 
     static void menuVehiculo(){
         System.out.println();

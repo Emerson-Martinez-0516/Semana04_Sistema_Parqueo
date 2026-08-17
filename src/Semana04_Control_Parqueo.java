@@ -2,7 +2,7 @@ import java.util.Locale;
 import java.util.Scanner;
 public class Semana04_Control_Parqueo {
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
 
         int motocicleta = 0;
@@ -15,29 +15,90 @@ public class Semana04_Control_Parqueo {
         double pagoMasAlto = -1.0;
         String placaPagoAlto = "";
 
-        int cantidad_Vehiculos = lEntero(scan,"Digite la cantidad de Vehículos a Ingresar",1,9999);
+        int cantidad_Vehiculos = lEntero(scan, "Digite la cantidad de Vehículos a Ingresar", 1, 9999);
 
-        for (int i=1; i<= cantidad_Vehiculos; i++){
+        for (int i = 1; i <= cantidad_Vehiculos; i++) {
             System.out.println("Vehículo: " + i + " de " + cantidad_Vehiculos);
 
             String placa = leerPlaca(scan);
 
             System.out.println("Tipo de vehiculo: 1. Motocicleta  2. Automóvil  3. PickUp o Caminoeta");
-            int tipoVehiculo = lEntero(scan,"Selecciones su vehículo entre 1 y 3: ",1,3);
+            int tipoVehiculo = lEntero(scan, "Selecciones su vehículo entre 1 y 3: ", 1, 3);
 
+
+            int horaEntrada, minutoEntrada, horaSalida, minutoSalida;
+            int minutosTotales;
+            boolean tiempoValido;
+
+            do {
+                horaEntrada = lEntero(scan, "Hora de entrada entre 0 - 23: ", 0, 23);
+                minutoEntrada = lEntero(scan, "Minuto de entrada entre 0 - 59: ", 0, 59);
+                horaSalida = lEntero(scan, "Hora de salida entre 0 - 23: ", 0, 23);
+                minutoSalida = lEntero(scan, "Minuto de salida entre 0 - 59: ", 0, 59);
+
+                int minutosEntradaT = (horaEntrada * 60) + minutoEntrada;
+                int minutosSalidaT = (horaSalida * 60) + minutoSalida;
+
+                minutosTotales = minutosSalidaT - minutosEntradaT;
+
+                if (minutosTotales <= 0) {
+                    minutosTotales += 24 * 60;
+                }
+
+                if (minutosTotales <= 0) {
+                    System.out.println("Las horas de entrada y salida no pueden ser iguales");
+                    tiempoValido = false;
+                } else {
+                    tiempoValido = true;
+                }
+            } while (!tiempoValido);
+
+            int horasReales = minutosTotales / 60;
+            int minutosReales = minutosTotales % 60;
+
+            int horasCobradas = horasReales;
+            if (minutosReales > 0) {
+                horasCobradas++;
+            }
+
+            boolean ticketPerdido = ticketPerdido(scan);
+
+            double tarifa = obtenerTarifa(tipoVehiculo);
+            String nombreVehiculo = obtenerNombreVehiculo(tipoVehiculo);
+
+            double subtotal = horasCobradas * tarifa;
+            double descuento = calcularDescuento(subtotal, horasCobradas);
+
+            double recargo = 0.0;
+            double total;
+
+            if(ticketPerdido){
+                recargo = 50.00;
+                total = calcularPago(horasCobradas, tarifa, recargo);
+            }else{
+                total = calcularPago(horasCobradas, tarifa);
+            }
+
+            mostrarComprobante(placa, nombreVehiculo, horasReales, minutosReales, horasCobradas, tarifa, subtotal, descuento, recargo, total);
+
+            if(tipoVehiculo == 1){
+                motocicleta++;
+            }else if(tipoVehiculo == 2){
+                auto++;
+            }else if(tipoVehiculo == 3){
+                vehiculo_grande++;
+            }
+
+            if(ticketPerdido){
+                ticket_Perdido++;
+            }
+
+            totalRecaudado += total;
+
+            if(total > pagoMasAlto){
+
+            }
         }
-
-        System.out.println("Ingrese la cantidad de horas estacionadas");
-        double horas_estacionadas = scan.nextDouble();
-
-        if(horas_estacionadas <= 0){
-            System.out.println("Las horas deben ser mayor a 0");
-            System.out.println("Ingrese la cantidad de horas estacionadas");
-            horas_estacionadas = scan.nextDouble();
-        }
-
-        System.out.println("¿Perdió el Ticket?");
-
     }
 
     public static boolean esNumero(String texto){

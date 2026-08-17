@@ -1,3 +1,5 @@
+import jdk.swing.interop.SwingInterOpUtils;
+
 import java.util.Locale;
 import java.util.Scanner;
 public class Semana04_Control_Parqueo {
@@ -96,9 +98,14 @@ public class Semana04_Control_Parqueo {
             totalRecaudado += total;
 
             if(total > pagoMasAlto){
-
+                pagoMasAlto = total;
+                placaPagoAlto = placa;
             }
         }
+
+        resumen(motocicleta, auto, vehiculo_grande, ticket_Perdido, totalRecaudado, placaPagoAlto, pagoMasAlto);
+
+        scan.close();
     }
 
     public static boolean esNumero(String texto){
@@ -243,7 +250,22 @@ public class Semana04_Control_Parqueo {
         System.out.println("Subtotal: Q." + subtotal);
         System.out.println("Descuento: Q." + descuento);
         System.out.println("Recargo por ticket perdido: Q." + recargo);
+        System.out.println("Total: Q. " + total);
         System.out.println("------");
+    }
+
+    public static void resumen(int cantMotos, int cantAutos,int cantPickUps, int cantTicketsPerdidos, double totalRecaudado, String placaPagoMasAlto, double pagoMasAlto){
+        System.out.println("-------------Resumen--------------");
+        System.out.println("Cantidad de motocicletas: " + cantMotos);
+        System.out.println("Cantidad de automóviles: " + cantAutos);
+        System.out.println("Cantidad de PickUps o Camionetas: " + cantPickUps);
+        System.out.println("Cantidad de tickets perdidos: " + cantTicketsPerdidos);
+        System.out.println("Total recaudado: Q." + totalRecaudado);
+        System.out.println("Vehiculo con el pago mas alto: Placa " + placaPagoMasAlto);
+        System.out.println("Monto del pago mas alto: Q." + pagoMasAlto);
+        System.out.println("-------");
+
+
     }
 
 

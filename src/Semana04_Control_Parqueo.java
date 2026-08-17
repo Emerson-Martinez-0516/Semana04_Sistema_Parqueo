@@ -17,6 +17,8 @@ public class Semana04_Control_Parqueo {
         double pagoMasAlto = -1.0;
         String placaPagoAlto = "";
 
+        System.out.println("Creado por: Emerson Omar Martínez Porras");
+        System.out.println("9941-23-764");
         int cantidad_Vehiculos = lEntero(scan, "Digite la cantidad de Vehículos a Ingresar", 1, 9999);
 
         for (int i = 1; i <= cantidad_Vehiculos; i++) {
@@ -264,8 +266,7 @@ public class Semana04_Control_Parqueo {
         System.out.println("Vehiculo con el pago mas alto: Placa " + placaPagoMasAlto);
         System.out.println("Monto del pago mas alto: Q." + pagoMasAlto);
         System.out.println("-------");
-        System.out.println("Creado por: Emerson Omar Martínez Porras");
-        System.out.println("9941-23-764");
+
 
 
     }

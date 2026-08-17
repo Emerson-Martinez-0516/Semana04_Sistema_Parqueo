@@ -1,6 +1,3 @@
-import jdk.swing.interop.SwingInterOpUtils;
-
-import java.util.Locale;
 import java.util.Scanner;
 public class Semana04_Control_Parqueo {
 

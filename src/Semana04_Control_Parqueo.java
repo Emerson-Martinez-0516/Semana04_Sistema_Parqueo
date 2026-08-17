@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Scanner;
 public class Semana04_Control_Parqueo {
 
@@ -90,6 +91,42 @@ public class Semana04_Control_Parqueo {
         }while(!esValido);
         return valor;
     }
+
+    public static String leerPlaca(Scanner scan){
+        String placa;
+        boolean esValida = false;
+
+        do{
+            System.out.println("Ingrese la placa del Vehículo: ");
+            placa = scan.nextLine().trim();
+
+            if(placa.isEmpty()){
+                System.out.println("La placa no puede estar vacía");
+            }else{
+                esValida = true;
+            }
+        }while (!esValida);
+        return placa;
+    }
+
+    public static boolean ticketPerdido(Scanner scan){
+        String respuesta;
+        boolean esValida = false;
+
+        do{
+            System.out.println("¿Perdió el ticket? (S/N): ");
+            respuesta = scan.nextLine().trim().toUpperCase();
+
+            if(respuesta.equals("S") || respuesta.equals("N")){
+                esValida = true;
+            }else{
+                System.out.println("La respuesta debe ser S o N");
+            }
+        }while(!esValida);
+        return respuesta.equals("S");
+    }
+
+
 
     static void menuVehiculo(){
         System.out.println();

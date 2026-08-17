@@ -31,7 +31,6 @@ public class Semana04_Control_Parqueo {
         int opcion;
 
         do {
-            menuVehiculo();
             System.out.println("Selecione una opción de Vehículo");
             opcion = scan.nextInt();
 
@@ -126,7 +125,7 @@ public class Semana04_Control_Parqueo {
         return respuesta.equals("S");
     }
 
-    public static double tarifaVehiculo(int tipoVehiculo){
+    public static double obtenerTarifa (int tipoVehiculo){
         double tarifa;
 
         switch(tipoVehiculo){
@@ -146,12 +145,46 @@ public class Semana04_Control_Parqueo {
         return tarifa;
     }
 
-    static void menuVehiculo(){
-        System.out.println();
-        System.out.println("======== Ingreso al Parqueo =========");
-        System.out.println("1. Motocicleta");
-        System.out.println("2. Automóvil");
-        System.out.println("3. Pick Up o Camioneta");
-        System.out.println("Seleccione su tipo de vehículo");
+    public static String obtenerNombreVehiculo(int tipoVehiculo){
+        String nombre;
+
+        switch(tipoVehiculo){
+            case 1:
+                nombre = "Motocicleta";
+                break;
+            case 2:
+                nombre = "Automóvil";
+                break;
+            case 3:
+                nombre = "PickUp o Camioneta";
+                break;
+            default:
+                nombre = "Desconocido";
+                break;
+        }
+        return nombre;
     }
+
+    public static double calcularDescuento(double subtotal, int horas){
+        double descuento = 0.0;
+
+        if(horas>8){
+            descuento = subtotal * 0.15;
+        }
+        return descuento;
+    }
+
+    public static double calcularPago(int horas, double tarifa){
+        double subtotal = horas * tarifa;
+        double descuento = calcularDescuento(subtotal, horas);
+        return subtotal - descuento;
+    }
+
+    public static double calcularPago(int horas, double tarifa, double recargo){
+        double pagoBase = calcularPago(horas, tarifa);
+        return pagoBase + recargo;
+    }
+
+
+
 }

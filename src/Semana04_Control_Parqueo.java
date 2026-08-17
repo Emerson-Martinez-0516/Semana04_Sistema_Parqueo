@@ -264,6 +264,8 @@ public class Semana04_Control_Parqueo {
         System.out.println("Vehiculo con el pago mas alto: Placa " + placaPagoMasAlto);
         System.out.println("Monto del pago mas alto: Q." + pagoMasAlto);
         System.out.println("-------");
+        System.out.println("Creado por: Emerson Omar Martínez Porras");
+        System.out.println("9941-23-764");
 
 
     }

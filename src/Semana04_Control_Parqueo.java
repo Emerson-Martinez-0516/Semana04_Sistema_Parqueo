@@ -15,30 +15,17 @@ public class Semana04_Control_Parqueo {
         double pagoMasAlto = -1.0;
         String placaPagoAlto = "";
 
-        System.out.println("Digite la cantidad de Vehículos a Ingresar");
-        int cantidad_Vehiculos = scan.nextInt();
+        int cantidad_Vehiculos = lEntero(scan,"Digite la cantidad de Vehículos a Ingresar",1,9999);
 
-        if (cantidad_Vehiculos <= 0) {
-            System.out.println("La cantidad de Vehículos debe ser mayor a 0");
-            System.out.println("Ingresar nuvamente la cantidad de Vehículos a Ingresar");
-            cantidad_Vehiculos = scan.nextInt();
+        for (int i=1; i<= cantidad_Vehiculos; i++){
+            System.out.println("Vehículo: " + i + " de " + cantidad_Vehiculos);
+
+            String placa = leerPlaca(scan);
+
+            System.out.println("Tipo de vehiculo: 1. Motocicleta  2. Automóvil  3. PickUp o Caminoeta");
+            int tipoVehiculo = lEntero(scan,"Selecciones su vehículo entre 1 y 3: ",1,3);
+
         }
-
-        System.out.println("Ingresar su número de placa");
-        String noPlaca = scan.nextLine();
-
-
-        int opcion;
-
-        do {
-            System.out.println("Selecione una opción de Vehículo");
-            opcion = scan.nextInt();
-
-            switch (opcion){
-                case 1:
-                   int moto = motocicleta + opcion;
-            }
-        }while (opcion != 3);
 
         System.out.println("Ingrese la cantidad de horas estacionadas");
         double horas_estacionadas = scan.nextDouble();
@@ -185,6 +172,18 @@ public class Semana04_Control_Parqueo {
         return pagoBase + recargo;
     }
 
+    public static void mostrarComprobante(String placa, String nomVehiculo, int horasReales, int minutosReales, int horasCobradas, double tarifa, double subtotal, double descuento, double recargo, double total){
+        System.out.println("-------------Comprobante---------------");
+        System.out.println("Placa: " + placa);
+        System.out.println("Tipo: " + nomVehiculo);
+        System.out.println("Tiempo estacinado: " + horasReales + " horas y " + minutosReales + " minutos");
+        System.out.println("Horas cobradas: " + horasCobradas);
+        System.out.println("Tarifa por hora: Q." + tarifa);
+        System.out.println("Subtotal: Q." + subtotal);
+        System.out.println("Descuento: Q." + descuento);
+        System.out.println("Recargo por ticket perdido: Q." + recargo);
+        System.out.println("------");
+    }
 
 
 }
